@@ -1,0 +1,22 @@
+# Offline demo: scripted replies, no model at all. `pivloop run --config configs/mock.toml --task tasks/adder_demo.toml`
+
+[run]
+max_rounds = 2
+test_timeout_s = 20
+
+[routes.mock]
+kind = "mock"
+paid = false
+script = "../examples/mock-script.json"
+
+[roles.planner]
+route = "mock"
+model = "mock-planner"
+
+[roles.implementer]
+route = "mock"
+model = "mock-implementer"
+
+[roles.verifier]
+route = "mock"
+model = "mock-verifier"

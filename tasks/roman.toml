@@ -1,0 +1,20 @@
+id = "roman"
+target = "roman.py"
+prompt = """Write to_roman(n: int) -> str that converts an integer from 1 to 3999 to a Roman numeral using subtractive notation (4 is IV, 9 is IX, 40 is XL, 90 is XC, 400 is CD, 900 is CM). It must raise ValueError for any integer outside 1..3999."""
+
+[hidden]
+"test_hidden_roman.py" = """
+import pytest
+from roman import to_roman
+
+def test_known():
+    assert to_roman(1) == "I"
+    assert to_roman(4) == "IV"
+    assert to_roman(1994) == "MCMXCIV"
+    assert to_roman(3999) == "MMMCMXCIX"
+
+def test_out_of_range():
+    for n in (0, -1, 4000):
+        with pytest.raises(ValueError):
+            to_roman(n)
+"""

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pivloop"
+version = "0.1.0"
+description = "Plan -> implement -> verify with three swappable models (one OpenRouter key by default), a signed aimeter receipt per call, a hard USD cap, and a proofroute bundle."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "cryptography>=41",
+  "pytest>=8",
+  "aimeter @ git+https://github.com/xbtMelchizedek/aimeter@v0.1.0",
+  "proofroute @ git+https://github.com/xbtMelchizedek/proofroute@v0.1.0",
+]
+authors = [{ name = "xbtMelchizedek" }]
+
+[project.scripts]
+pivloop = "pivloop.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xbtMelchizedek/pivloop"
+
+[tool.setuptools]
+packages = ["pivloop"]
+
+[tool.setuptools.package-data]
+pivloop = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["B904"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pivloop", "conftest"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

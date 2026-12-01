@@ -1,0 +1,39 @@
+# Default route: all three roles through OpenRouter with ONE key from env OPENROUTER_API_KEY.
+# Model IDs checked against https://openrouter.ai/api/v1/models on 2026-12-01 6:40 AM ET.
+# Paid routes are refused until BOTH caps are set, here or via env MAX_USD_PER_RUN / MAX_USD_PER_DAY.
+
+[run]
+max_rounds = 3
+test_timeout_s = 30
+review = "on_pass"            # verifier model reviews only candidates whose tests pass (fewer paid calls)
+review_must_approve = true
+replan_on_bad_tests = 1
+
+[spend]
+# max_usd_per_run = 0.50      # set these (or the env vars) to enable paid calls
+# max_usd_per_day = 5.00
+ledger = "~/.pivloop/spend.jsonl"
+
+[routes.openrouter]
+kind = "openai"
+paid = true
+base_url = "https://openrouter.ai/api/v1"
+key_env = "OPENROUTER_API_KEY"
+provider = "openrouter"
+timeout_s = 300
+extra_body = { usage = { include = true } }   # ask OpenRouter to return usage.cost (USD) in each response
+
+[roles.planner]        # "Gemini Neon 4" in the post
+route = "openrouter"
+model = "google/gemini-4-neon"
+max_tokens = 3000
+
+[roles.implementer]    # "Opus 5.5" in the post; swap to anthropic/claude-fable-5.2 for "Fable 5.2"
+route = "openrouter"
+model = "anthropic/claude-opus-5.5"
+max_tokens = 4000
+
+[roles.verifier]       # "GPT Astra 6" in the post
+route = "openrouter"
+model = "openai/gpt-6-astra"
+max_tokens = 1200

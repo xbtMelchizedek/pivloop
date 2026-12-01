@@ -1,0 +1,12 @@
+{
+ "planner": [
+  "SPEC: add(a, b) returns a + b for ints.\n\n```python\nfrom adder import add\n\ndef test_small():\n    assert add(1, 2) == 3\n\ndef test_negative():\n    assert add(-5, 5) == 0\n```"
+ ],
+ "implementer": [
+  "```python\ndef add(a, b):\n    return a - b\n```",
+  "```python\ndef add(a, b):\n    return a + b\n```"
+ ],
+ "verifier": [
+  "APPROVE\n- matches the spec"
+ ]
+}

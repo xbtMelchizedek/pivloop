@@ -1,0 +1,38 @@
+{
+ "tasks": 5,
+ "passes": 0,
+ "pass_rate": "0/5",
+ "model_calls": 22,
+ "usd_total": "n/a (local)",
+ "usd_per_pass": "n/a (local)",
+ "tokens_in_total": 15631,
+ "tokens_out_total": 6286,
+ "tokens_per_pass": null,
+ "server_cpu_s_total": 2133.0,
+ "server_cpu_s_per_pass": null,
+ "model_latency_s_total": 540.3,
+ "model_latency_s_per_pass": null,
+ "statuses": {
+  "escalated": 5
+ },
+ "run": "20261201-065027-22e1b3",
+ "roles": {
+  "planner": {
+   "route": "qwen3b",
+   "model": "qwen2.5-coder-3b-instruct-q4_k_m",
+   "paid": false
+  },
+  "implementer": {
+   "route": "qwen3b",
+   "model": "qwen2.5-coder-3b-instruct-q4_k_m",
+   "paid": false
+  },
+  "verifier": {
+   "route": "qwen15b",
+   "model": "qwen2.5-coder-1.5b-instruct-q4_k_m",
+   "paid": false
+  }
+ },
+ "pivloop": "0.1.0",
+ "finished": "2026-12-01T06:59:33-05:00"
+}

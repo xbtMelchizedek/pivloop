@@ -1,0 +1,20 @@
+id = "flatten"
+target = "flatten.py"
+prompt = """Write flatten(items: list) -> list that flattens arbitrarily nested Python lists into one flat list, keeping order. Only lists are flattened: strings, tuples, dicts and other values are kept as single elements. It must not modify its input."""
+
+[hidden]
+"test_hidden_flatten.py" = """
+from flatten import flatten
+
+def test_deep():
+    assert flatten([1, [2, [3, [4, []]]], 5]) == [1, 2, 3, 4, 5]
+
+def test_non_lists_kept():
+    assert flatten(["ab", ["c", (1, 2)], {"k": 1}]) == ["ab", "c", (1, 2), {"k": 1}]
+
+def test_empty_and_no_mutation():
+    x = [[1], [2, [3]]]
+    assert flatten([]) == []
+    flatten(x)
+    assert x == [[1], [2, [3]]]
+"""

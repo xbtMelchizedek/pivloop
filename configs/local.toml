@@ -1,0 +1,40 @@
+# Local route: llama.cpp `llama-server` (OpenAI-compatible) with Qwen2.5-Coder GGUFs. No key, no USD.
+#   llama-server -m qwen2.5-coder-3b-instruct-q4_k_m.gguf   --port 8093 -c 8192 & echo $! > ~/.pivloop/srv3b.pid
+#   llama-server -m qwen2.5-coder-1.5b-instruct-q4_k_m.gguf --port 8092 -c 8192 & echo $! > ~/.pivloop/srv1.5b.pid
+# pid_file is optional; with it, each receipt records the model server's CPU time for the call.
+
+[run]
+max_rounds = 3
+test_timeout_s = 30
+review = "on_pass"
+review_must_approve = false   # small local reviewers are noisy; their notes are kept but don't block
+replan_on_bad_tests = 1
+
+[routes.qwen3b]
+kind = "openai"
+paid = false
+base_url = "http://127.0.0.1:8093/v1"
+provider = "local-llama.cpp"
+pid_file = "~/.pivloop/srv3b.pid"
+
+[routes.qwen15b]
+kind = "openai"
+paid = false
+base_url = "http://127.0.0.1:8092/v1"
+provider = "local-llama.cpp"
+pid_file = "~/.pivloop/srv1.5b.pid"
+
+[roles.planner]
+route = "qwen3b"
+model = "qwen2.5-coder-3b-instruct-q4_k_m"
+max_tokens = 900
+
+[roles.implementer]
+route = "qwen3b"
+model = "qwen2.5-coder-3b-instruct-q4_k_m"
+max_tokens = 900
+
+[roles.verifier]      # swap to route = "qwen15b" / model = "qwen2.5-coder-1.5b-instruct-q4_k_m" for a cheaper reviewer
+route = "qwen3b"
+model = "qwen2.5-coder-3b-instruct-q4_k_m"
+max_tokens = 400

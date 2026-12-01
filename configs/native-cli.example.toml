@@ -1,0 +1,36 @@
+# OPTIONAL native-harness adapter stubs: each role can shell out to its vendor's own CLI.
+# The prompt goes to stdin, the answer is read from stdout, and the call still gets a signed aimeter
+# record (bytes, latency, CPU time of the child; tokens and USD are unknown, so they are recorded as null).
+# The argv below are EXAMPLES ONLY and were not run here: check each CLI's --help for its non-interactive flag.
+# cli routes must be paid=false: a CLI bills its own way and can't be pre-checked against the USD cap.
+# Env passed to the CLI is limited to PATH, HOME, LANG, TERM; the CLI uses its own login.
+
+[run]
+max_rounds = 3
+
+[routes.gemini_cli]
+kind = "cli"
+paid = false
+command = ["gemini", "--model", "{model}"]
+
+[routes.claude_cli]
+kind = "cli"
+paid = false
+command = ["claude", "-p", "--model", "{model}"]
+
+[routes.codex_cli]
+kind = "cli"
+paid = false
+command = ["codex", "exec", "--model", "{model}", "-"]
+
+[roles.planner]
+route = "gemini_cli"
+model = "gemini-4-neon"
+
+[roles.implementer]
+route = "claude_cli"
+model = "claude-opus-5.5"
+
+[roles.verifier]
+route = "codex_cli"
+model = "gpt-6-astra"

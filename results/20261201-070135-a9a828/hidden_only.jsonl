@@ -1,0 +1,5 @@
+{"task": "brackets", "loop_pass": false, "hidden_only_pass": true, "hidden_passed": 1, "hidden_failed": 0}
+{"task": "flatten", "loop_pass": false, "hidden_only_pass": true, "hidden_passed": 3, "hidden_failed": 0}
+{"task": "rle", "loop_pass": false, "hidden_only_pass": false, "hidden_passed": 1, "hidden_failed": 2}
+{"task": "roman", "loop_pass": false, "hidden_only_pass": true, "hidden_passed": 2, "hidden_failed": 0}
+{"task": "top_words", "loop_pass": false, "hidden_only_pass": false, "hidden_passed": 0, "hidden_failed": 3}

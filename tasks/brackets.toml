@@ -1,0 +1,16 @@
+id = "brackets"
+target = "brackets.py"
+prompt = """Write is_balanced(s: str) -> bool that returns True when every (, [ and { in s is closed by the matching ), ] or } in the right order, and False otherwise. All other characters are ignored. The empty string is balanced."""
+
+[hidden]
+"test_hidden_brackets.py" = """
+from brackets import is_balanced
+
+def test_cases():
+    assert is_balanced("")
+    assert is_balanced("a(b[c]{d}e)f")
+    assert not is_balanced("([)]")
+    assert not is_balanced(")(")
+    assert not is_balanced("((")
+    assert not is_balanced("}")
+"""

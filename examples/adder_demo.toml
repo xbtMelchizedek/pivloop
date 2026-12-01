@@ -1,0 +1,3 @@
+id = "adder"
+target = "adder.py"
+prompt = "Write add(a, b) that returns the sum of two integers."

@@ -1,0 +1,19 @@
+id = "rle"
+target = "rle.py"
+prompt = """Write run-length encoding in Python: encode(s: str) -> str turns runs of the same character into <count><char>, e.g. encode("aaabcc") == "3a1b2c". decode(s: str) -> str is the inverse, e.g. decode("3a1b2c") == "aaabcc". Counts can have several digits (encode("a"*12) == "12a"). Input to encode contains no digits. The empty string encodes and decodes to the empty string."""
+
+[hidden]
+"test_hidden_rle.py" = """
+from rle import encode, decode
+
+def test_empty():
+    assert encode("") == "" and decode("") == ""
+
+def test_multi_digit():
+    assert encode("z" * 12 + "y") == "12z1y"
+    assert decode("12z1y") == "z" * 12 + "y"
+
+def test_round_trip():
+    for s in ["a", "abc", "aabbaa", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx!"]:
+        assert decode(encode(s)) == s
+"""

@@ -1,0 +1,18 @@
+id = "top_words"
+target = "top_words.py"
+prompt = """Write top_k(text: str, k: int) -> list[tuple[str, int]] that returns the k most frequent words in text with their counts, most frequent first. Words are maximal runs of ASCII letters, compared case-insensitively and returned in lowercase. Ties are broken alphabetically. If there are fewer than k distinct words, return all of them."""
+
+[hidden]
+"test_hidden_top_words.py" = """
+from top_words import top_k
+
+def test_basic_and_case():
+    assert top_k("The cat and the hat. THE end!", 2) == [("the", 3), ("and", 1)]
+
+def test_ties_alphabetical():
+    assert top_k("b a c b a c", 3) == [("a", 2), ("b", 2), ("c", 2)]
+
+def test_fewer_than_k_and_punctuation():
+    assert top_k("don't stop", 10) == [("don", 1), ("stop", 1), ("t", 1)]
+    assert top_k("", 3) == []
+"""

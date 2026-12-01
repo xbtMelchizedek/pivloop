@@ -1,0 +1,27 @@
+# Ollama's OpenAI-compatible endpoint. Not exercised in this repo's runs (no Ollama on the build box).
+#   ollama pull qwen2.5-coder:3b
+
+[run]
+max_rounds = 3
+test_timeout_s = 30
+
+[routes.ollama]
+kind = "openai"
+paid = false
+base_url = "http://127.0.0.1:11434/v1"
+provider = "ollama"
+
+[roles.planner]
+route = "ollama"
+model = "qwen2.5-coder:3b"
+max_tokens = 900
+
+[roles.implementer]
+route = "ollama"
+model = "qwen2.5-coder:3b"
+max_tokens = 900
+
+[roles.verifier]
+route = "ollama"
+model = "qwen2.5-coder:3b"
+max_tokens = 300
